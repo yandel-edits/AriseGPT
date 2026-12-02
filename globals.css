@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent-2);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+}
+
+/* Tema 1 "Living" (morado) — por defecto */
+:root,
+[data-theme="living"] {
+  --bg: #09070f;
+  --accent: #7c5cff;
+  --accent-2: #b9a6ff;
+  --ink: #f1edff;
+  --mute: #9d95bd;
+  --line: rgba(150, 125, 255, 0.22);
+  --glow: rgba(124, 92, 255, 0.45);
+  --radius: 20px;
+  --heading-tracking: -0.01em;
+  --heading-transform: none;
+}
+
+/* Tema 2 "System" (azul neón) */
+[data-theme="system"] {
+  --bg: #00030a;
+  --accent: #2f6bff;
+  --accent-2: #8fb4ff;
+  --ink: #e6efff;
+  --mute: #7f98c9;
+  --line: rgba(47, 107, 255, 0.5);
+  --glow: rgba(47, 107, 255, 0.55);
+  --radius: 4px;
+  --heading-tracking: 0.12em;
+  --heading-transform: uppercase;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, var(--glow), transparent 60%),
+    radial-gradient(700px 500px at -10% 40%, color-mix(in srgb, var(--glow) 55%, transparent), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.4s;
+}
+
+[data-theme="system"] body,
+[data-theme="system"] .font-display {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+.font-display {
+  letter-spacing: var(--heading-tracking);
+  text-transform: var(--heading-transform);
+}
+
+/* Paneles de cristal (glassmorphism) */
+.glass {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 36px -16px var(--glow);
+}
+
+/* Esquinas de circuito solo en el tema System */
+[data-theme="system"] .glass::before,
+[data-theme="system"] .glass::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent-2);
+  filter: drop-shadow(0 0 6px var(--accent));
+  pointer-events: none;
+}
+[data-theme="system"] .glass::before {
+  top: -2px;
+  left: -2px;
+  border-right: 0;
+  border-bottom: 0;
+}
+[data-theme="system"] .glass::after {
+  bottom: -2px;
+  right: -2px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.neon-text {
+  color: var(--accent-2);
+  text-shadow: 0 0 18px var(--accent);
+}
+
+.btn {
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 0.6);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--ink);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn:hover {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 0 20px -4px var(--glow);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 28px -10px var(--glow);
+}
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--accent) 85%, white);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Cubo 3D luminoso (logo) */
+.cube-wrap {
+  perspective: 600px;
+}
+.cube {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spin 14s linear infinite;
+  width: var(--s);
+  height: var(--s);
+}
+.cube i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--accent-2);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: inset 0 0 18px var(--accent), 0 0 18px -4px var(--accent);
+}
+.cube i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+.cube-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--s) * 0.35);
+  height: calc(var(--s) * 0.35);
+  transform: translate(-50%, -50%);
+  background: var(--accent-2);
+  filter: blur(6px);
+  border-radius: 50%;
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes spin {
+  from { transform: rotateX(-22deg) rotateY(0deg); }
+  to { transform: rotateX(-22deg) rotateY(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up {
+  animation: fadeUp 0.6s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cube, .cube-core, .fade-up { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Scroll horizontal para tablas */
+.table-scroll {
+  overflow-x: auto;
+}
+.table-scroll table {
+  min-width: 720px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
